@@ -293,6 +293,107 @@ MonoBehaviour:
   interactionRange: 2.5
   interactionKey: 101
   interactionPrompt: {fileID: 1280052269}
+--- !u!1 &189049409
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 189049414}
+  - component: {fileID: 189049413}
+  - component: {fileID: 189049412}
+  - component: {fileID: 189049411}
+  - component: {fileID: 189049410}
+  m_Layer: 0
+  m_Name: _GameManagers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &189049410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189049409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 918effc082bfc9340bd4affbc08f6342, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentState: 0
+  totalTrashInLevel: 9
+  sortedTrashCount: 0
+--- !u!114 &189049411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189049409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f3aa47e60b4024ca7dc9017d6bd631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EducationManager
+  educationalFacts:
+  - Tahukah kamu? Memilah sampah membantu daur ulang dan mengurangi pencemaran lingkungan.
+  - Sampah organik seperti kulit pisang, daun, dan sisa makanan dapat diolah menjadi
+    kompos.
+  - Botol plastik, kaleng, dan kertas bersih termasuk sampah Recyclable yang dapat
+    didaur ulang.
+  - Tisu bekas dan bungkus makanan multilapis masuk kategori Residual karena sulit
+    didaur ulang.
+  - 'Membiasakan memilah sampah mendukung target SDG 12: Konsumsi dan Produksi yang
+    Bertanggung Jawab.'
+--- !u!114 &189049412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189049409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8cb23680b0f324d8b326cab59d07b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  timeRemaining: 300
+  isTimerRunning: 0
+--- !u!114 &189049413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189049409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968ef31787a6d7b4e93d21bf8026df8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  currentScore: 0
+  correctCount: 0
+  wrongCount: 0
+--- !u!4 &189049414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 189049409}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.2811, y: 0.19677, z: 0.2811}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &263693113
 GameObject:
   m_ObjectHideFlags: 0
@@ -1390,3 +1491,4 @@ SceneRoots:
   - {fileID: 442466381}
   - {fileID: 1704209155}
   - {fileID: 1066370807}
+  - {fileID: 189049414}
