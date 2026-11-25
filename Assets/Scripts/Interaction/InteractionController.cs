@@ -7,6 +7,7 @@ public class InteractionController : MonoBehaviour
     [Header("Interaction Settings")]
     public float interactionRange = 2.5f;
     public KeyCode interactionKey = KeyCode.E;
+    public LayerMask interactableLayer;
 
     [Header("UI Reference")]
     public TMP_Text interactionPrompt;
@@ -37,7 +38,8 @@ public class InteractionController : MonoBehaviour
 
         Collider[] nearbyObjects = Physics.OverlapSphere(
             transform.position,
-            interactionRange
+            interactionRange,
+            interactableLayer
         );
 
         float closestDistance = Mathf.Infinity;
