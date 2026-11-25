@@ -6,13 +6,13 @@ public class EducationManager : MonoBehaviour
 
     [TextArea(2, 4)]
     public string[] educationalFacts = new string[]
-    {
-        "Tahukah kamu? Memilah sampah membantu daur ulang dan mengurangi pencemaran lingkungan.",
-        "Sampah organik seperti kulit pisang, daun, dan sisa makanan dapat diolah menjadi kompos.",
-        "Botol plastik, kaleng, dan kertas bersih termasuk sampah Recyclable yang dapat didaur ulang.",
-        "Tisu bekas dan bungkus makanan multilapis masuk kategori Residual karena sulit didaur ulang.",
-        "Membiasakan memilah sampah mendukung target SDG 12: Konsumsi dan Produksi yang Bertanggung Jawab."
-    };
+{
+    "Satu gerakan kecilmu memisahkan sampah hari ini adalah napas baru bagi bumi esok hari—karena alam tidak pernah meminta kita menyelamatkannya, kitalah yang membutuhkan alam untuk tetap hidup.",
+    "Kulit pisang dan sisa makanan bukanlah akhir dari sebuah konsumsi. Di tangan yang peduli, sampah organik kembali ke pelukan tanah sebagai kompos yang menumbuhkan kehidupan baru.",
+    "Sebuah botol plastik hanya kita gunakan lima menit, namun butuh ratusan tahun untuk hancur. Memilah sampah Recyclable berarti memutus rantai warisan polusi bagi generasi yang belum lahir.",
+    "Tisu bekas dan kemasan berlapis sulit didaur ulang dan berakhir menumpuk di bumi. Memilah sampah Residual mengingatkan kita untuk lebih bijak mengurangi apa yang tak mampu dipulihkan alam.",
+    "Bumi ini bukan warisan dari nenek moyang, melainkan titipan anak cucu kita. Setiap sampah yang kamu pilah dengan benar adalah langkah nyata mewujudkan SDG 12 demi masa depan yang lestari."
+};
 
     private void Awake()
     {

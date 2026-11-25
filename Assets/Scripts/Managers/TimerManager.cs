@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TimerManager : MonoBehaviour
 {
-    public float timeRemaining = 300f; // 300 detik = 5 menit sesuai GDD[cite: 9]
+    public float timeRemaining = 15f; // 300 detik = 5 menit sesuai GDD[cite: 9]
     public bool isTimerRunning = false;
 
     private void Start()
