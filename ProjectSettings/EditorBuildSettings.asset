@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Environment/Scenes/MainMenu.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Environment/Scenes/Level03.unity
+    path: Assets/Environment/Scenes/Level01.unity
     guid: 93227a207dc2a3d4ba2a6c2889ae6481
   - enabled: 1
     path: Assets/Environment/Scenes/Result.unity
