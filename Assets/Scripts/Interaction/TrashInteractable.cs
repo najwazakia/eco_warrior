@@ -12,7 +12,7 @@ public class TrashInteractable : MonoBehaviour, IInteractable
     [Header("Pengaturan Sampah (Rahasia - Pemain Tebak Sendiri)")]
     public TrashCategory category;
     public string trashName = "Botol Plastik";
-    public Sprite trashIcon; // Opsional: jika punya gambar ikon sampah
+    public Sprite trashIcon;
 
     public string GetInteractionPrompt()
     {

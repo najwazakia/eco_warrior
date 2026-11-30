@@ -1,12 +1,15 @@
 using UnityEngine;
+using TMPro;
 
 public class ScoreManager : MonoBehaviour
 {
     public static ScoreManager Instance;
 
+    [Header("Score Settings")]
     public int currentScore = 0;
-    public int correctCount = 0;
-    public int wrongCount = 0;
+
+    [Header("UI Reference")]
+    public TMP_Text scoreText;
 
     private void Awake()
     {
@@ -14,30 +17,26 @@ public class ScoreManager : MonoBehaviour
         else Destroy(gameObject);
     }
 
-    public void AddCorrectSort()
+    private void Start()
     {
-        currentScore += 10; // Pilah benar +10[cite: 13]
-        correctCount++;
-        Debug.Log("Pilah BENAR! Skor sekarang: " + currentScore);
+        UpdateScoreUI();
     }
 
-    public void AddWrongSort()
+    public void AddScore(int amount)
     {
-        currentScore = Mathf.Max(0, currentScore - 5); // Pilah salah -5, minimal 0[cite: 13]
-        wrongCount++;
-        Debug.Log("Pilah SALAH! Skor sekarang: " + currentScore);
+        currentScore += amount;
+        UpdateScoreUI();
     }
 
-    public void AddCompletionBonus()
+    public void SubtractScore(int amount)
     {
-        currentScore += 20; // Bonus selesai semua +20[cite: 13]
-        Debug.Log("BONUS SELESAI! Total Skor: " + currentScore);
+        currentScore = Mathf.Max(0, currentScore - amount);
+        UpdateScoreUI();
     }
 
-    public float GetAccuracy()
+    private void UpdateScoreUI()
     {
-        int total = correctCount + wrongCount;
-        if (total == 0) return 0f;
-        return ((float)correctCount / total) * 100f;
+        if (scoreText != null)
+            scoreText.text = $"Skor: {currentScore}";
     }
 }

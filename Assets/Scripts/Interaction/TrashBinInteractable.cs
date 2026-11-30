@@ -6,8 +6,8 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
 {
     [Header("UI Panel Pemilahan")]
     public GameObject sortingChoicePanel;
-    public TMP_Text selectedTrashInfoText; // Teks penunjuk sampah mana yang sedang dipilih
-    public Button[] hotbarSlotButtons;     // 5 tombol slot hotbar di bawah layar
+    public TMP_Text selectedTrashInfoText;
+    public Button[] hotbarSlotButtons;
 
     private int selectedSlotIndex = 0;
 
@@ -34,12 +34,10 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
 
-            // Otomatis pilih slot pertama (index 0)
             SelectHotbarSlot(0);
         }
     }
 
-    // Dipanggil saat pemain mengklik salah satu dari 5 kotak hotbar (0 sampai 4)
     public void SelectHotbarSlot(int slotIndex)
     {
         if (InteractionController.Instance == null) return;
@@ -55,7 +53,6 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
         }
     }
 
-    // Dipanggil oleh 3 Tombol Tempat Sampah (0 = Organik, 1 = BahanBerbahaya, 2 = Anorganik)
     public void SelectCategoryByIndex(int categoryIndex)
     {
         if (InteractionController.Instance == null) return;
@@ -73,10 +70,8 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
             GameManager.Instance.RegisterSortedTrash(isCorrect);
         }
 
-        // Hapus sampah yang barusan dipilah dari tas
         InteractionController.Instance.RemoveTrashAt(selectedSlotIndex);
 
-        // Jika tas sudah kosong semua, otomatis tutup panel; jika masih ada sisa, pilih slot pertama berikutnya
         if (InteractionController.Instance.bagItems.Count == 0)
         {
             CloseChoicePanel();

@@ -32,8 +32,8 @@ public class InteractionController : MonoBehaviour
     public List<TrashItemData> bagItems = new List<TrashItemData>();
 
     [Header("UI Hotbar Bawah (5 Kotak)")]
-    public TMP_Text[] hotbarSlotTexts; // Isi dengan 5 teks di dalam kotak hotbar
-    public Image[] hotbarSlotIcons;    // Opsional: isi dengan 5 Image ikon jika ada
+    public TMP_Text[] hotbarSlotTexts;
+    public Image[] hotbarSlotIcons;
 
     [Header("UI Reference")]
     public TMP_Text interactionPrompt;
@@ -60,7 +60,6 @@ public class InteractionController : MonoBehaviour
         if (GameManager.Instance != null && GameManager.Instance.currentState != GameManager.GameState.Playing)
             return;
 
-        // Jika panel pemilahan sedang terbuka (kursor bebas), hentikan deteksi E sementara
         if (Cursor.visible && Cursor.lockState == CursorLockMode.None)
         {
             if (interactionPrompt != null) interactionPrompt.gameObject.SetActive(false);
@@ -83,11 +82,9 @@ public class InteractionController : MonoBehaviour
             IInteractable interactable = col.GetComponentInParent<IInteractable>();
             if (interactable == null) continue;
 
-            // Jika tas sudah penuh (5/5), abaikan sampah di tanah
             if (interactable is TrashInteractable && bagItems.Count >= maxBagCapacity)
                 continue;
 
-            // Jika tas masih kosong (0/5), tidak perlu interaksi dengan tempat sampah
             if (interactable is TrashBinInteractable && bagItems.Count == 0)
                 continue;
 
@@ -158,7 +155,6 @@ public class InteractionController : MonoBehaviour
     {
         if (bagItems.Count >= maxBagCapacity) return;
 
-        // Simpan data sampah ke dalam tas & hilangkan objek 3D-nya (tidak terlihat di tangan)
         bagItems.Add(new TrashItemData(trash.trashName, trash.category, trash.trashIcon));
         Destroy(trash.gameObject);
 

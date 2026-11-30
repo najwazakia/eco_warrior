@@ -1,35 +1,49 @@
 using UnityEngine;
+using TMPro;
 
 public class TimerManager : MonoBehaviour
 {
-    public float timeRemaining = 15f; // 300 detik = 5 menit sesuai GDD[cite: 9]
-    public bool isTimerRunning = false;
+    public static TimerManager Instance;
 
-    private void Start()
+    [Header("Timer Settings")]
+    public float timeRemaining = 300f;
+    public bool isTimerRunning = true;
+
+    [Header("UI Reference")]
+    public TMP_Text timerText;
+
+    private void Awake()
     {
-        isTimerRunning = true;
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
 
     private void Update()
     {
         if (!isTimerRunning) return;
+        if (GameManager.Instance != null && GameManager.Instance.currentState != GameManager.GameState.Playing)
+            return;
 
         if (timeRemaining > 0)
         {
             timeRemaining -= Time.deltaTime;
-        }
-        else
-        {
-            timeRemaining = 0;
-            isTimerRunning = false;
-            GameManager.Instance.TriggerTimeUp();
+            if (timeRemaining <= 0)
+            {
+                timeRemaining = 0;
+                isTimerRunning = false;
+                if (GameManager.Instance != null)
+                    GameManager.Instance.EndGame();
+            }
+            UpdateTimerUI();
         }
     }
 
-    public string GetFormattedTime()
+    private void UpdateTimerUI()
     {
-        int minutes = Mathf.FloorToInt(timeRemaining / 60);
-        int seconds = Mathf.FloorToInt(timeRemaining % 60);
-        return string.Format("{0:00}:{1:00}", minutes, seconds);
+        if (timerText == null) return;
+
+        int minutes = Mathf.FloorToInt(timeRemaining / 60f);
+        int seconds = Mathf.FloorToInt(timeRemaining % 60f);
+        timerText.text = $"Waktu: {minutes:00}:{seconds:00}";
     }
 }
