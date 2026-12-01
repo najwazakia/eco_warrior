@@ -10035,7 +10035,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 54afe68dc40d4da4387e2017d45fdbcb, type: 2}
     - target: {fileID: 919132149155446097, guid: 41ce9191f95452c489489235bfe823a7, type: 3}
       propertyPath: m_Name
-      value: Character
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 2236237030686087061, guid: 41ce9191f95452c489489235bfe823a7, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
