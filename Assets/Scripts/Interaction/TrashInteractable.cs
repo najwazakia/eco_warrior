@@ -3,8 +3,8 @@ using UnityEngine;
 public enum TrashCategory
 {
     Organik,
+    Anorganik,
     BahanBerbahaya,
-    Anorganik
 }
 
 public class TrashInteractable : MonoBehaviour, IInteractable
