@@ -1,15 +1,32 @@
-
 using UnityEngine;
+
+public enum TrashType
+{
+    Organik,
+    Anorganik,
+    Berbahaya
+}
 
 public class MissionManager : MonoBehaviour
 {
     public static MissionManager Instance;
 
-    public int targetTrash = 3;
-    public int collectedTrash = 0;
+    [Header("Target Sampah")]
+    public int targetOrganik = 5;
+    public int targetAnorganik = 5;
+    public int targetBerbahaya = 5;
 
+    [Header("Progres Sampah")]
+    public int collectedOrganik = 0;
+    public int collectedAnorganik = 0;
+    public int collectedBerbahaya = 0;
+
+    [Header("Status Misi")]
     public bool missionActive = false;
     public bool missionCompleted = false;
+
+    public int TotalTarget => targetOrganik + targetAnorganik + targetBerbahaya;
+    public int TotalCollected => collectedOrganik + collectedAnorganik + collectedBerbahaya;
 
     private void Awake()
     {
@@ -22,23 +39,40 @@ public class MissionManager : MonoBehaviour
             return;
 
         missionActive = true;
-        collectedTrash = 0;
+        collectedOrganik = 0;
+        collectedAnorganik = 0;
+        collectedBerbahaya = 0;
 
-        Debug.Log("Misi dimulai! Kumpulkan "
-            + targetTrash + " sampah.");
+        Debug.Log($"Misi dimulai! Kumpulkan {TotalTarget} sampah " +
+                  $"(Organik: {targetOrganik}, Anorganik: {targetAnorganik}, Berbahaya: {targetBerbahaya}).");
     }
 
-    public void CollectTrash()
+    public void CollectTrash(TrashType type)
     {
         if (!missionActive || missionCompleted)
             return;
 
-        collectedTrash++;
+        switch (type)
+        {
+            case TrashType.Organik:
+                collectedOrganik++;
+                break;
+            case TrashType.Anorganik:
+                collectedAnorganik++;
+                break;
+            case TrashType.Berbahaya:
+                collectedBerbahaya++;
+                break;
+        }
 
-        Debug.Log("Progres misi: "
-            + collectedTrash + "/" + targetTrash);
+        Debug.Log($"Sampah {type} diambil! Progres: {TotalCollected}/{TotalTarget} " +
+                  $"[Organik: {collectedOrganik}/{targetOrganik}, " +
+                  $"Anorganik: {collectedAnorganik}/{targetAnorganik}, " +
+                  $"Berbahaya: {collectedBerbahaya}/{targetBerbahaya}]");
 
-        if (collectedTrash >= targetTrash)
+        if (collectedOrganik >= targetOrganik &&
+            collectedAnorganik >= targetAnorganik &&
+            collectedBerbahaya >= targetBerbahaya)
         {
             CompleteMission();
         }
@@ -49,6 +83,6 @@ public class MissionManager : MonoBehaviour
         missionActive = false;
         missionCompleted = true;
 
-        Debug.Log("Misi berhasil diselesaikan!");
+        Debug.Log("Misi berhasil diselesaikan! Semua 15 sampah terkumpul.");
     }
 }
