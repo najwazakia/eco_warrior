@@ -11,6 +11,9 @@ public class ScoreManager : MonoBehaviour
     [Header("UI Reference")]
     public TMP_Text scoreText;
 
+    [Tooltip("Format teks skor. {0} = nilai skor. HUD memakai ikon koin, jadi cukup angka.")]
+    public string scoreFormat = "{0}";
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -37,6 +40,6 @@ public class ScoreManager : MonoBehaviour
     private void UpdateScoreUI()
     {
         if (scoreText != null)
-            scoreText.text = $"Skor: {currentScore}";
+            scoreText.text = string.Format(scoreFormat, currentScore);
     }
 }

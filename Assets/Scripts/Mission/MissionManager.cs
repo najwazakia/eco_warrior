@@ -21,6 +21,10 @@ public class MissionManager : MonoBehaviour
     public int collectedAnorganik = 0;
     public int collectedBerbahaya = 0;
 
+    [Header("Pengaturan Otomatis")]
+    [Tooltip("Hitung target per kategori dari TrashItem yang ada di scene saat misi dimulai.")]
+    public bool autoTargetsFromScene = true;
+
     [Header("Status Misi")]
     public bool missionActive = false;
     public bool missionCompleted = false;
@@ -37,6 +41,9 @@ public class MissionManager : MonoBehaviour
     {
         if (missionActive || missionCompleted)
             return;
+
+        if (autoTargetsFromScene)
+            CountTargetsFromScene();
 
         missionActive = true;
         collectedOrganik = 0;
@@ -78,11 +85,35 @@ public class MissionManager : MonoBehaviour
         }
     }
 
+    private void CountTargetsFromScene()
+    {
+        TrashItem[] items = FindObjectsByType<TrashItem>(
+            FindObjectsInactive.Exclude,
+            FindObjectsSortMode.None);
+
+        if (items.Length == 0)
+            return;
+
+        targetOrganik = 0;
+        targetAnorganik = 0;
+        targetBerbahaya = 0;
+
+        foreach (TrashItem item in items)
+        {
+            switch (item.trashType)
+            {
+                case TrashType.Organik: targetOrganik++; break;
+                case TrashType.Anorganik: targetAnorganik++; break;
+                case TrashType.B3: targetBerbahaya++; break;
+            }
+        }
+    }
+
     private void CompleteMission()
     {
         missionActive = false;
         missionCompleted = true;
 
-        Debug.Log("Misi berhasil diselesaikan! Semua 15 sampah terkumpul.");
+        Debug.Log($"Misi berhasil diselesaikan! Semua {TotalTarget} sampah terkumpul.");
     }
 }

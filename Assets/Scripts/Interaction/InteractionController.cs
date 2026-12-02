@@ -76,6 +76,17 @@ public class InteractionController : MonoBehaviour
 
     public TMP_Text interactionPromptText;
 
+    [Tooltip("Ring progres saat menahan tombol interaksi (opsional).")]
+    public CircularLoading holdProgress;
+
+    // =========================================
+    // BAG CAPACITY UI
+    // =========================================
+
+    [Header("UI Kapasitas Tas (contoh: 3/5)")]
+    [Tooltip("Semua lapisan teks kapasitas (shadow, outline, utama).")]
+    public TMP_Text[] bagCapacityTexts;
+
     // =========================================
     // PRIVATE VARIABLES
     // =========================================
@@ -246,6 +257,12 @@ public class InteractionController : MonoBehaviour
 
                 UpdateInteractionPrompt();
 
+                if (holdProgress != null)
+                {
+                    holdProgress.SetProgress(
+                        currentHoldTimer / Mathf.Max(holdDuration, 0.01f));
+                }
+
                 if (currentHoldTimer >= holdDuration)
                 {
                     IInteractable target =
@@ -263,6 +280,8 @@ public class InteractionController : MonoBehaviour
             else
             {
                 currentHoldTimer = 0f;
+
+                HideHoldProgress();
 
                 UpdateInteractionPrompt();
             }
@@ -315,7 +334,12 @@ public class InteractionController : MonoBehaviour
                 100
             );
 
-            if (currentHoldTimer > 0f)
+            if (holdProgress != null)
+            {
+                // Progres ditampilkan oleh ring, teks cukup singkat.
+                ShowInteractionPrompt("Tahan [E]\nAmbil Sampah");
+            }
+            else if (currentHoldTimer > 0f)
             {
                 ShowInteractionPrompt(
                     $"Tahan [E] untuk mengambil sampah... {percent}%"
@@ -332,9 +356,7 @@ public class InteractionController : MonoBehaviour
         // Prompt untuk membuka tempat sampah.
         else if (currentInteractable is TrashBinInteractable)
         {
-            ShowInteractionPrompt(
-                "Tekan [E] untuk membuka tempat sampah"
-            );
+            ShowInteractionPrompt("Tekan [E]\nPilah Sampah");
         }
     }
 
@@ -364,6 +386,16 @@ public class InteractionController : MonoBehaviour
         if (interactionPrompt != null)
         {
             interactionPrompt.SetActive(false);
+        }
+
+        HideHoldProgress();
+    }
+
+    private void HideHoldProgress()
+    {
+        if (holdProgress != null)
+        {
+            holdProgress.Hide();
         }
     }
 
@@ -412,6 +444,19 @@ public class InteractionController : MonoBehaviour
             trash.trashType
         );
 
+        GameSfx.PlayPickup();
+
+        // Sinkronkan progres misi dan inventory.
+        if (MissionManager.Instance != null)
+        {
+            MissionManager.Instance.CollectTrash(trash.trashType);
+        }
+
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.AddItem(trash);
+        }
+
         // Hapus GameObject sampah dari Scene.
         Destroy(trash.gameObject);
 
@@ -428,6 +473,11 @@ public class InteractionController : MonoBehaviour
             return;
 
         bagItems.RemoveAt(index);
+
+        if (InventoryManager.Instance != null)
+        {
+            InventoryManager.Instance.RemoveItem(index);
+        }
 
         UpdateHotbarUI();
     }
@@ -450,6 +500,17 @@ public class InteractionController : MonoBehaviour
 
     public void UpdateHotbarUI()
     {
+        if (bagCapacityTexts != null)
+        {
+            string capacity = $"{bagItems.Count}/{maxBagCapacity}";
+
+            foreach (TMP_Text text in bagCapacityTexts)
+            {
+                if (text != null)
+                    text.text = capacity;
+            }
+        }
+
         for (int i = 0; i < maxBagCapacity; i++)
         {
             bool hasItem = i < bagItems.Count;

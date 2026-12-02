@@ -324,7 +324,7 @@ Transform:
   m_GameObject: {fileID: 10902826}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000000039016164, y: 0.9988524, z: -0.000000081366856, w: 0.047895897}
-  m_LocalPosition: {x: -1126.2, y: -181.6, z: 1020}
+  m_LocalPosition: {x: -1126.2, y: -208.29114, z: 1020}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2883,7 +2883,7 @@ Transform:
   m_GameObject: {fileID: 89883027}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000008120259, y: 0.07948832, z: -0.0000000064751458, w: 0.9968358}
-  m_LocalPosition: {x: -124.81263, y: -209.91898, z: -240.75897}
+  m_LocalPosition: {x: -124.81, y: -203.8993, z: -240.76}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3534,7 +3534,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 172623104}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectCategoryByIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &172623104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4263,7 +4275,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 254502392}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectHotbarSlot
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &254502392
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5147,6 +5171,7 @@ GameObject:
   m_Component:
   - component: {fileID: 425084672}
   - component: {fileID: 425084673}
+  - component: {fileID: 425084674}
   m_Layer: 3
   m_Name: TrashBins_01
   m_TagString: Untagged
@@ -5193,6 +5218,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &425084674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 425084671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 139436da16a17324dbbfc419307cd311, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrashBinInteractable
+  sortingChoicePanel: {fileID: 1661077138}
+  selectedTrashInfoText: {fileID: 0}
+  hotbarSlotButtons:
+  - {fileID: 254502391}
+  - {fileID: 1784777784}
+  - {fileID: 769075888}
+  - {fileID: 1194163896}
+  - {fileID: 1961285893}
+  correctFeedback:
+  - {fileID: 764239174}
+  - {fileID: 719750360}
+  - {fileID: 561106347}
+  incorrectFeedback:
+  - {fileID: 37671999}
+  - {fileID: 1172329029}
+  - {fileID: 1247561102}
+  feedbackDuration: 0.8
+  selectedSlotColor: {r: 1, g: 0.92, b: 0.5, a: 1}
+  normalSlotColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &428508253 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8465810371563706070, guid: f3616c8ef728b124591a5c5800dab1e4, type: 3}
@@ -5393,6 +5449,152 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 464632093}
   m_CullTransparentMesh: 1
+--- !u!1 &465079867
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 465079870}
+  - component: {fileID: 465079869}
+  - component: {fileID: 465079868}
+  m_Layer: 0
+  m_Name: UIAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &465079868
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465079867}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efb38145de5e05847b8114f3e172fe5e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UIClickSound
+  clickClip: {fileID: 8300000, guid: cdbedc429f91221438aa02329288ab0c, type: 3}
+  volume: 0.8
+  pitchVariation: 0.08
+  includeToggles: 1
+--- !u!82 &465079869
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465079867}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &465079870
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 465079867}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &466031069 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1127868840672151494, guid: 8c9972bf5a5cf4141bb58ec14cde55ae, type: 3}
@@ -5565,6 +5767,8 @@ GameObject:
   m_Component:
   - component: {fileID: 490334484}
   - component: {fileID: 490334485}
+  - component: {fileID: 490334486}
+  - component: {fileID: 490334487}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -5600,6 +5804,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
   maxCapacity: 5
+--- !u!114 &490334486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490334483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09f61a87df651ed4fa78697b3fa441e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionManager
+  targetOrganik: 5
+  targetAnorganik: 5
+  targetBerbahaya: 5
+  collectedOrganik: 0
+  collectedAnorganik: 0
+  collectedBerbahaya: 0
+  autoTargetsFromScene: 1
+  missionActive: 0
+  missionCompleted: 0
+--- !u!114 &490334487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490334483}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed323ac7e53392f4fb9ff89a8eb5a1a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSfx
+  pickupClip: {fileID: 8300000, guid: 2771f7b5b3729314c82feaaa3357feab, type: 3}
+  binOpenClip: {fileID: 8300000, guid: ca37ed21d3b33124ea44877807dbd978, type: 3}
+  sortCorrectClip: {fileID: 8300000, guid: 191fd8d7831713a41af3f44671f5c88a, type: 3}
+  sortWrongClip: {fileID: 8300000, guid: 19a1d191d748818469ea3b9859484380, type: 3}
+  winClip: {fileID: 8300000, guid: 391df252fc6f08c45a6352bc181eb631, type: 3}
+  loseClip: {fileID: 8300000, guid: 8d6c87f21990996429d1850013696000, type: 3}
+  endJingleDelay: 0.3
+  pickupVolume: 0.8
+  binOpenVolume: 0.8
+  sortVolume: 0.8
+  jingleVolume: 0.9
+  pitchVariation: 0.05
 --- !u!1 &491337951 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7500248273133837334, guid: 2f4fe9393ab832047860fba28cd8d878, type: 3}
@@ -5929,7 +6178,7 @@ Transform:
   m_GameObject: {fileID: 521842598}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000007880712, y: 0.2531414, z: -0.000000020620986, w: -0.9674293}
-  m_LocalPosition: {x: -147.89268, y: -207.2, z: -78.60568}
+  m_LocalPosition: {x: -147.89, y: -203.99223, z: -78.61}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6533,7 +6782,7 @@ Transform:
   m_GameObject: {fileID: 565603985}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000007492171, y: 0.39254624, z: -0.00000003197695, w: -0.9197323}
-  m_LocalPosition: {x: -358.68237, y: -210.00803, z: 870.3298}
+  m_LocalPosition: {x: -358.68, y: -209.77269, z: 870.33}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7527,7 +7776,7 @@ Transform:
   m_GameObject: {fileID: 761788461}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000004074388, y: 0.9987484, z: -0.000000081358394, w: 0.050016824}
-  m_LocalPosition: {x: -636.2119, y: -213.36377, z: 752.96704}
+  m_LocalPosition: {x: -636.21, y: -207.83574, z: 752.97}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7738,7 +7987,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 769075889}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectHotbarSlot
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 2
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &769075889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7805,7 +8066,7 @@ Transform:
   m_GameObject: {fileID: 771316253}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -48.052906, y: 0, z: 27.217964}
+  m_LocalPosition: {x: -48.05291, y: 1.2786713, z: 27.21797}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -7947,7 +8208,7 @@ Transform:
   m_GameObject: {fileID: 808445553}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -0.29984045, y: 0.19999695, z: -1.5612041}
+  m_LocalPosition: {x: -0.29984653, y: 0.57121277, z: -1.561225}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -8096,7 +8357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &837625239
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8496,7 +8757,7 @@ Transform:
   m_GameObject: {fileID: 906976933}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000007973619, y: 0.20465374, z: -0.000000016671164, w: 0.97883445}
-  m_LocalPosition: {x: -530, y: -191, z: 352}
+  m_LocalPosition: {x: -530, y: -205.85504, z: 352}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8550,6 +8811,7 @@ GameObject:
   m_Component:
   - component: {fileID: 916123286}
   - component: {fileID: 916123287}
+  - component: {fileID: 916123288}
   m_Layer: 3
   m_Name: TrashBins_03
   m_TagString: Untagged
@@ -8596,6 +8858,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &916123288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 916123285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 139436da16a17324dbbfc419307cd311, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrashBinInteractable
+  sortingChoicePanel: {fileID: 1661077138}
+  selectedTrashInfoText: {fileID: 0}
+  hotbarSlotButtons:
+  - {fileID: 254502391}
+  - {fileID: 1784777784}
+  - {fileID: 769075888}
+  - {fileID: 1194163896}
+  - {fileID: 1961285893}
+  correctFeedback:
+  - {fileID: 764239174}
+  - {fileID: 719750360}
+  - {fileID: 561106347}
+  incorrectFeedback:
+  - {fileID: 37671999}
+  - {fileID: 1172329029}
+  - {fileID: 1247561102}
+  feedbackDuration: 0.8
+  selectedSlotColor: {r: 1, g: 0.92, b: 0.5, a: 1}
+  normalSlotColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &919049878 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2612172187371322543, guid: c11e33383d2ec984abb08633fb182930, type: 3}
@@ -8790,7 +9083,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Peroleh 35 Koin
+  m_text: Peroleh 100 Koin
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
   m_sharedMaterial: {fileID: -2870295131319140230, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
@@ -9003,7 +9296,7 @@ Transform:
   m_GameObject: {fileID: 962388208}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -24.212463, y: -0.5, z: 12.02939}
+  m_LocalPosition: {x: -24.212461, y: 0.7395935, z: 12.029385}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -9350,13 +9643,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1323570856}
-        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
-        m_MethodName: PreviousPage
-        m_Mode: 1
+      - m_Target: {fileID: 1071139420}
+        m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
+        m_MethodName: MainMenu
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -9684,6 +9977,153 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1011961947}
   m_CullTransparentMesh: 1
+--- !u!1 &1012358580
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1012358583}
+  - component: {fileID: 1012358582}
+  - component: {fileID: 1012358581}
+  m_Layer: 0
+  m_Name: BGM
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1012358581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012358580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551ec36450a6b664e9e43e5b9f13bad5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BgmPlayer
+  bgmClip: {fileID: 8300000, guid: 69dbbf61ee37cd241959fdac780cc05d, type: 3}
+  volume: 0.45
+  fadeInDuration: 1.5
+  fadeOutDuration: 1
+  pausedVolumeMultiplier: 0.4
+--- !u!82 &1012358582
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012358580}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1012358583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012358580}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1016778577
 GameObject:
   m_ObjectHideFlags: 0
@@ -9810,6 +10250,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1024281994}
+  - component: {fileID: 1024281995}
   m_Layer: 5
   m_Name: Compass
   m_TagString: Untagged
@@ -9838,6 +10279,22 @@ RectTransform:
   m_AnchoredPosition: {x: -139.99, y: -628}
   m_SizeDelta: {x: 100.67, y: 100.6684}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1024281995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024281993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89af360d9c2a5734ab14ca3f9a858295, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrashCompass
+  playerTransform: {fileID: 1579407181}
+  cameraTransform: {fileID: 969225262}
+  compassArrow: {fileID: 1986239147}
+  rotationSpeed: 10
 --- !u!1 &1035558513 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8179285543093760922, guid: 6a9ac28692cd961439ff266726f1fdba, type: 3}
@@ -9876,7 +10333,7 @@ Transform:
   m_GameObject: {fileID: 1044196114}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -48.052906, y: 0, z: 27.217964}
+  m_LocalPosition: {x: -48.052906, y: -1.3575592, z: 27.217968}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -10090,7 +10547,7 @@ Transform:
   m_GameObject: {fileID: 1048571648}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000007164229, y: 0.47594604, z: -0.00000003877073, w: 0.87947446}
-  m_LocalPosition: {x: 444.9, y: -211, z: -106.7}
+  m_LocalPosition: {x: 444.9, y: -209.22263, z: -106.7}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10259,7 +10716,7 @@ Transform:
   m_GameObject: {fileID: 1060625340}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000077951015, y: 0.29035246, z: -0.00000002365221, w: -0.9569198}
-  m_LocalPosition: {x: -996, y: -193, z: -221}
+  m_LocalPosition: {x: -996, y: -210.1918, z: -221}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10332,8 +10789,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 32.78401, y: -0.2032}
-  m_SizeDelta: {x: 19.326, y: 9.4985}
+  m_AnchoredPosition: {x: 26.212595, y: -0.2032}
+  m_SizeDelta: {x: 32.4688, y: 9.4985}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1062519925
 MonoBehaviour:
@@ -10588,6 +11045,10 @@ GameObject:
   - component: {fileID: 1071139421}
   - component: {fileID: 1071139420}
   - component: {fileID: 1071139422}
+  - component: {fileID: 1071139426}
+  - component: {fileID: 1071139425}
+  - component: {fileID: 1071139424}
+  - component: {fileID: 1071139423}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -10608,6 +11069,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseManager
   pausePanel: {fileID: 314805242}
+  pauseMenuContent: {fileID: 974637382}
+  settingsPanel: {fileID: 598471933}
 --- !u!4 &1071139421
 Transform:
   m_ObjectHideFlags: 0
@@ -10635,8 +11098,95 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9339568ab7a9d9a45a8ad768ea788764, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
-  volumeSlider: {fileID: 0}
-  fullscreenToggle: {fileID: 0}
+  volumeSlider: {fileID: 2024328198}
+  fullscreenToggle: {fileID: 1129847834}
+--- !u!114 &1071139423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071139419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55f3aa47e60b4024ca7dc9017d6bd631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EducationManager
+  winEducationText: {fileID: 373345945}
+  loseEducationText: {fileID: 1150405645}
+  hudEducationText: {fileID: 0}
+  hudDisplayDuration: 4
+  sdg12Facts:
+  - '1. Dampak Daur Ulang Anorganik: Memilah 1 ton sampah plastik dan logam secara
+    tepat mampu menghemat hingga 5.774 kWh energi listrik serta mencegah pencemaran
+    mikroplastik di laut.'
+  - '2. Manfaat Kompos Sampah Organik: Sampah organik mencakup lebih dari 50% limbah
+    rumah tangga; mengolahnya menjadi kompos menekan emisi gas metana penyebab pemanasan
+    global.'
+  - '3. Bahaya Limbah B3: Satu baterai bekas yang dibuang sembarangan dapat mencemari
+    hingga 167.000 liter air tanah akibat kandungan logam berat merkuri dan kadmium.'
+  - '4. Prinsip 3R (Reduce, Reuse, Recycle): Mengurangi penggunaan plastik sekali
+    pakai dari sumbernya jauh lebih efektif menekan volume TPA dibanding sekadar
+    mendaur ulang.'
+  - '5. Mendukung Target SDG 12: Pemilahan sampah dari rumah adalah kontribusi nyata
+    dalam mewujudkan Konsumsi dan Produksi yang Bertanggung Jawab (SDG 12.5).'
+--- !u!114 &1071139424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071139419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968ef31787a6d7b4e93d21bf8026df8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreManager
+  currentScore: 0
+  scoreText: {fileID: 1443949024}
+  scoreFormat: '{0}'
+--- !u!114 &1071139425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071139419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf8cb23680b0f324d8b326cab59d07b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimerManager
+  timeRemaining: 300
+  isTimerRunning: 0
+  timerText: {fileID: 1259636782}
+--- !u!114 &1071139426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1071139419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 918effc082bfc9340bd4affbc08f6342, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  currentState: 0
+  totalTrashInScene: 15
+  minScoreToWin: 100
+  completionBonus: 0
+  sortedTrashCount: 0
+  correctCount: 0
+  wrongCount: 0
+  missionStarted: 0
+  winPanel: {fileID: 1408211013}
+  losePanel: {fileID: 1166113180}
+  winFinalScoreText: {fileID: 0}
+  loseFinalScoreText: {fileID: 0}
+  winCoinScoreText: {fileID: 1122738367}
+  winRemainingTimeText: {fileID: 1417974371}
+  autoCountTrashInScene: 1
 --- !u!1 &1077943399 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8006466211603768703, guid: 1190860b3f6ea1948a9d237491419d1c, type: 3}
@@ -11368,7 +11918,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1132935983}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectCategoryByIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1132935983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12067,7 +12629,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1194163897}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectHotbarSlot
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 3
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1194163897
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12254,7 +12828,7 @@ Transform:
   m_GameObject: {fileID: 1224970234}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -24.212463, y: -0.5, z: 12.02939}
+  m_LocalPosition: {x: -24.212448, y: -2.5676117, z: 12.029411}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -12657,6 +13231,7 @@ GameObject:
   - component: {fileID: 1257171805}
   - component: {fileID: 1257171804}
   - component: {fileID: 1257171803}
+  - component: {fileID: 1257171807}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -12752,6 +13327,21 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1257171807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1257171802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c64ca0970ba96a54c821d821e8a8355b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MissionTrackerUI
+  collectProgressText: {fileID: 113731094}
+  sortProgressText: {fileID: 624918485}
+  coinProgressText: {fileID: 1062519925}
 --- !u!1 &1259636780
 GameObject:
   m_ObjectHideFlags: 0
@@ -13106,13 +13696,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1323570856}
-        m_TargetAssemblyTypeName: TutorialManager, Assembly-CSharp
-        m_MethodName: StartMission
-        m_Mode: 1
+      - m_Target: {fileID: 1071139420}
+        m_TargetAssemblyTypeName: PauseManager, Assembly-CSharp
+        m_MethodName: RestartGame
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -13553,7 +14143,7 @@ Transform:
   m_GameObject: {fileID: 1376083292}
   serializedVersion: 2
   m_LocalRotation: {x: -0.000000067179954, y: 0.56557745, z: -0.00000004607213, w: -0.82469517}
-  m_LocalPosition: {x: 587.05457, y: -211.77216, z: 288.17325}
+  m_LocalPosition: {x: 188, y: -203.67252, z: 369}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14070,7 +14660,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Kumpulkan 10 Sampah
+  m_text: Kumpulkan 15 Sampah
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
   m_sharedMaterial: {fileID: -2870295131319140230, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
@@ -15192,7 +15782,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Pilah 10 Sampah
+  m_text: Pilah 15 Sampah
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
   m_sharedMaterial: {fileID: -2870295131319140230, guid: d2a5c8b111dfa6e449d4c3ffa35115b4, type: 2}
@@ -15455,7 +16045,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1527090679}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectCategoryByIndex
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1527090679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15667,7 +16269,7 @@ Transform:
   m_GameObject: {fileID: 1552896400}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -48.052906, y: 0, z: 27.217964}
+  m_LocalPosition: {x: -48.052902, y: 0.54556274, z: 27.217987}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -15936,6 +16538,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1579200912}
   - component: {fileID: 1579200913}
+  - component: {fileID: 1579200914}
   m_Layer: 3
   m_Name: TrashBins_02
   m_TagString: Untagged
@@ -15982,6 +16585,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1579200914
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1579200911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 139436da16a17324dbbfc419307cd311, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrashBinInteractable
+  sortingChoicePanel: {fileID: 1661077138}
+  selectedTrashInfoText: {fileID: 0}
+  hotbarSlotButtons:
+  - {fileID: 254502391}
+  - {fileID: 1784777784}
+  - {fileID: 769075888}
+  - {fileID: 1194163896}
+  - {fileID: 1961285893}
+  correctFeedback:
+  - {fileID: 764239174}
+  - {fileID: 719750360}
+  - {fileID: 561106347}
+  incorrectFeedback:
+  - {fileID: 37671999}
+  - {fileID: 1172329029}
+  - {fileID: 1247561102}
+  feedbackDuration: 0.8
+  selectedSlotColor: {r: 1, g: 0.92, b: 0.5, a: 1}
+  normalSlotColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1001 &1579407176
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16166,7 +16800,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f77534b215ecdbf4baeed8b2fad2c4c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InteractionController
-  interactionRange: 2.5
+  interactionRange: 35
   interactableLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -16175,9 +16809,19 @@ MonoBehaviour:
   maxBagCapacity: 5
   bagItems: []
   hotbarSlotTexts: []
-  hotbarSlotIcons: []
-  interactionPrompt: {fileID: 0}
-  interactionPromptText: {fileID: 0}
+  hotbarSlotIcons:
+  - {fileID: 1523044784}
+  - {fileID: 1184203422}
+  - {fileID: 1874577565}
+  - {fileID: 9266318}
+  - {fileID: 1790460106}
+  interactionPrompt: {fileID: 2140584766}
+  interactionPromptText: {fileID: 606382532}
+  holdProgress: {fileID: 92759731}
+  bagCapacityTexts:
+  - {fileID: 1425193944}
+  - {fileID: 1643620428}
+  - {fileID: 195810657}
 --- !u!1 &1584886216 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5865904678511323709, guid: 930ca89cf1f9ace4493d797da1012cf0, type: 3}
@@ -16423,7 +17067,7 @@ Transform:
   m_GameObject: {fileID: 1629520773}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000080844195, y: 0.122761175, z: -0.000000010000167, w: 0.99243623}
-  m_LocalPosition: {x: -519.9362, y: -211.2472, z: 850.87366}
+  m_LocalPosition: {x: -519.94, y: -204.21472, z: 850.87}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17072,7 +17716,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1674675993}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: CloseChoicePanel
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1674675993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17343,7 +17999,7 @@ Transform:
   m_GameObject: {fileID: 1717973954}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000005942333, y: 0.684007, z: -0.000000055719443, w: 0.72947556}
-  m_LocalPosition: {x: -413.4635, y: -211.16489, z: 853.6315}
+  m_LocalPosition: {x: -413.46, y: -209.54747, z: 853.63}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17512,7 +18168,7 @@ Transform:
   m_GameObject: {fileID: 1728966308}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000006566348, y: 0.59180784, z: -0.000000048208868, w: -0.8060791}
-  m_LocalPosition: {x: -1001.6063, y: -210.4, z: -127.51909}
+  m_LocalPosition: {x: -1001.61, y: -208.32889, z: -127.52}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17837,7 +18493,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1784777785}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectHotbarSlot
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1784777785
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18636,7 +19304,7 @@ Transform:
   m_GameObject: {fileID: 1862294499}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0000000072449544, y: 0.9960371, z: -0.00000008113753, w: 0.08893842}
-  m_LocalPosition: {x: -132.5155, y: -214.07132, z: 1065.7898}
+  m_LocalPosition: {x: -132.52, y: -208.53297, z: 1065.79}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19040,7 +19708,7 @@ Transform:
   m_GameObject: {fileID: 1941403473}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -0.29984045, y: 0.19999695, z: -1.5612041}
+  m_LocalPosition: {x: -0.2998405, y: -3.9437714, z: -1.561201}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -19329,7 +19997,7 @@ Transform:
   m_GameObject: {fileID: 1951537587}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000049130136, y: 0.79765254, z: -0.00000006497705, w: 0.6031172}
-  m_LocalPosition: {x: -623.62146, y: -209.07399, z: 963.6482}
+  m_LocalPosition: {x: -623.62, y: -203.80276, z: 963.65}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -19460,7 +20128,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1961285894}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 425084674}
+        m_TargetAssemblyTypeName: TrashBinInteractable, Assembly-CSharp
+        m_MethodName: SelectHotbarSlot
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 4
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1961285894
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19548,9 +20228,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -0.109529026, y: -10.514787}
+  m_SizeDelta: {x: 77.87611, y: 100}
+  m_Pivot: {x: 0.49928978, y: 0.39159292}
 --- !u!114 &1986239148
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20039,7 +20719,7 @@ Transform:
   m_GameObject: {fileID: 2037592757}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -0.29984045, y: 0.19999695, z: -1.5612041}
+  m_LocalPosition: {x: -0.29984045, y: 1.9435577, z: -1.5612041}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -69579,7 +70259,7 @@ Transform:
   m_GameObject: {fileID: 5218271871060354459}
   serializedVersion: 2
   m_LocalRotation: {x: 0.000000001834076, y: -0.99974656, z: -0.000000081439694, w: 0.022514999}
-  m_LocalPosition: {x: -24.212463, y: -0.5, z: 12.02939}
+  m_LocalPosition: {x: -24.212463, y: -0.030380249, z: 12.02939}
   m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -100880,7 +101560,7 @@ Transform:
   m_GameObject: {fileID: 842837340509426742}
   serializedVersion: 2
   m_LocalRotation: {x: 0.00000008146034, y: -0.00000004371139, z: 3.6219773e-15, w: 1}
-  m_LocalPosition: {x: -353.4, y: -202.5, z: 144.1}
+  m_LocalPosition: {x: -353.4, y: -203.9974, z: 144.1}
   m_LocalScale: {x: 0.22, y: 0.22, z: 0.22}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -110990,3 +111670,5 @@ SceneRoots:
   - {fileID: 565603990}
   - {fileID: 1862294504}
   - {fileID: 490334484}
+  - {fileID: 465079870}
+  - {fileID: 1012358583}

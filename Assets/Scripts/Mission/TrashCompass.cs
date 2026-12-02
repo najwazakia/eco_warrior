@@ -15,23 +15,79 @@ public class TrashCompass : MonoBehaviour
         if (compassArrow == null || playerTransform == null)
             return;
 
-        MissionManager mission = MissionManager.Instance;
-        if (mission == null || !mission.missionActive || mission.missionCompleted)
+        if (!IsMissionRunning())
         {
             compassArrow.gameObject.SetActive(false);
             return;
         }
 
-        TrashBagInteractable nearestTrash = FindNearestTrash();
+        Transform target = FindTarget();
 
-        if (nearestTrash == null)
+        if (target == null)
         {
             compassArrow.gameObject.SetActive(false);
             return;
         }
 
         compassArrow.gameObject.SetActive(true);
-        PointArrowToTarget(nearestTrash.transform.position);
+        PointArrowToTarget(target.position);
+    }
+
+    bool IsMissionRunning()
+    {
+        if (GameManager.Instance != null)
+        {
+            return GameManager.Instance.missionStarted &&
+                   GameManager.Instance.currentState == GameManager.GameState.Playing;
+        }
+
+        MissionManager mission = MissionManager.Instance;
+        return mission != null && mission.missionActive && !mission.missionCompleted;
+    }
+
+    // Tas belum penuh & masih ada sampah -> sampah terdekat.
+    // Tas penuh atau sampah habis (tapi tas berisi) -> tempat sampah terdekat.
+    Transform FindTarget()
+    {
+        InteractionController bag = InteractionController.Instance;
+        int bagCount = bag != null ? bag.bagItems.Count : 0;
+        bool bagFull = bag != null && bagCount >= bag.maxBagCapacity;
+
+        if (!bagFull)
+        {
+            TrashBagInteractable trash = FindNearestTrash();
+            if (trash != null)
+                return trash.transform;
+        }
+
+        if (bagCount > 0)
+        {
+            TrashBinInteractable bin = FindNearestBin();
+            if (bin != null)
+                return bin.transform;
+        }
+
+        return null;
+    }
+
+    TrashBinInteractable FindNearestBin()
+    {
+        TrashBinInteractable[] bins = FindObjectsByType<TrashBinInteractable>(FindObjectsSortMode.None);
+
+        TrashBinInteractable nearest = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (TrashBinInteractable bin in bins)
+        {
+            float distance = Vector3.Distance(playerTransform.position, bin.transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                nearest = bin;
+            }
+        }
+
+        return nearest;
     }
 
     TrashBagInteractable FindNearestTrash()

@@ -78,12 +78,12 @@ public class EducationManager : MonoBehaviour
         if (hudEducationText != null)
             hudEducationText.gameObject.SetActive(false);
 
-        string summary = "Rangkuman Edukasi SDG 12:\n";
-        int count = Mathf.Min(3, sdg12Facts.Count);
-        for (int i = 0; i < count; i++)
-        {
-            summary += "• " + sdg12Facts[i] + "\n";
-        }
+        if (sdg12Facts == null || sdg12Facts.Count == 0)
+            return;
+
+        // Panel hasil hanya punya satu kotak "FunFact",
+        // jadi tampilkan satu fakta acak agar tidak meluber.
+        string summary = sdg12Facts[Random.Range(0, sdg12Facts.Count)];
 
         if (isWin && winEducationText != null)
             winEducationText.text = summary;

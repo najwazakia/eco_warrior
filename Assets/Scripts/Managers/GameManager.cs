@@ -36,6 +36,17 @@ public class GameManager : MonoBehaviour
     public TMP_Text winFinalScoreText;
     public TMP_Text loseFinalScoreText;
 
+    [Header("UI Detail Layar Menang (opsional)")]
+    [Tooltip("Teks angka koin/skor akhir pada panel MissionAccomplished.")]
+    public TMP_Text winCoinScoreText;
+
+    [Tooltip("Teks sisa waktu (MM:SS) pada panel MissionAccomplished.")]
+    public TMP_Text winRemainingTimeText;
+
+    [Header("Pengaturan Otomatis")]
+    [Tooltip("Hitung totalTrashInScene dari jumlah TrashItem di scene saat Start.")]
+    public bool autoCountTrashInScene = true;
+
     // =========================================================
     // CEK APAKAH GAMEPLAY SEDANG AKTIF
     // =========================================================
@@ -79,6 +90,17 @@ public class GameManager : MonoBehaviour
         correctCount = 0;
         wrongCount = 0;
 
+        // Target sampah mengikuti jumlah sampah yang benar-benar ada di scene.
+        if (autoCountTrashInScene)
+        {
+            int count = FindObjectsByType<TrashItem>(
+                FindObjectsInactive.Exclude,
+                FindObjectsSortMode.None).Length;
+
+            if (count > 0)
+                totalTrashInScene = count;
+        }
+
         // Sembunyikan panel hasil
         if (winPanel != null)
             winPanel.SetActive(false);
@@ -120,6 +142,12 @@ public class GameManager : MonoBehaviour
         if (TimerManager.Instance != null)
         {
             TimerManager.Instance.StartTimer();
+        }
+
+        // Mulai pelacakan misi pengumpulan sampah
+        if (MissionManager.Instance != null)
+        {
+            MissionManager.Instance.StartMission();
         }
 
         // Kunci cursor agar gameplay aktif
@@ -228,6 +256,12 @@ public class GameManager : MonoBehaviour
 
         missionStarted = false;
 
+        // Tutup panel pemilahan jika masih terbuka
+        TrashBinInteractable.CloseOpenPanel();
+
+        // Pelankan musik latar agar jingle menang/kalah terdengar jelas
+        BgmPlayer.StopWithFade();
+
         // Bebaskan cursor untuk layar hasil
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
@@ -245,11 +279,27 @@ public class GameManager : MonoBehaviour
                 winPanel.SetActive(true);
             }
 
+            GameSfx.PlayGameResult(true);
+
             if (winFinalScoreText != null)
             {
                 winFinalScoreText.text =
                     $"MENANG! Benar: {correctCount}/{totalTrashInScene} " +
                     $"| Skor Akhir: {finalScore}";
+            }
+
+            if (winCoinScoreText != null)
+            {
+                winCoinScoreText.text = finalScore.ToString();
+            }
+
+            if (winRemainingTimeText != null)
+            {
+                float remaining = TimerManager.Instance != null
+                    ? TimerManager.Instance.timeRemaining
+                    : 0f;
+
+                winRemainingTimeText.text = TimerManager.FormatTime(remaining);
             }
         }
         else
@@ -260,6 +310,8 @@ public class GameManager : MonoBehaviour
             {
                 losePanel.SetActive(true);
             }
+
+            GameSfx.PlayGameResult(false);
 
             if (loseFinalScoreText != null)
             {

@@ -44,6 +44,42 @@ public class CircularLoading : MonoBehaviour
         loadingCoroutine = null;
     }
 
+    /// <summary>
+    /// Mengisi ring secara manual (0..1), misalnya untuk progres "tahan tombol".
+    /// </summary>
+    public void SetProgress(float progress)
+    {
+        if (loadingCoroutine != null)
+        {
+            StopCoroutine(loadingCoroutine);
+            loadingCoroutine = null;
+        }
+
+        if (!gameObject.activeSelf)
+            gameObject.SetActive(true);
+
+        if (loadingRing != null)
+            loadingRing.fillAmount = Mathf.Clamp01(progress);
+    }
+
+    /// <summary>
+    /// Menyembunyikan ring tanpa error walau belum pernah dipakai.
+    /// </summary>
+    public void Hide()
+    {
+        if (loadingCoroutine != null)
+        {
+            StopCoroutine(loadingCoroutine);
+            loadingCoroutine = null;
+        }
+
+        if (loadingRing != null)
+            loadingRing.fillAmount = 0f;
+
+        if (gameObject.activeSelf)
+            gameObject.SetActive(false);
+    }
+
     public void CancelLoading()
     {
         if (loadingCoroutine != null)

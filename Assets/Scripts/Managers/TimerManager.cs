@@ -131,12 +131,22 @@ public class TimerManager : MonoBehaviour
         if (timerText == null)
             return;
 
-        int minutes = Mathf.FloorToInt(timeRemaining / 60f);
-        int seconds = Mathf.FloorToInt(timeRemaining % 60f);
-
         // Sesuai manual:
         // "05:00"
         // bukan "Waktu: 05:00"
-        timerText.text = $"{minutes:00}:{seconds:00}";
+        timerText.text = FormatTime(timeRemaining);
+    }
+
+    /// <summary>
+    /// Format detik menjadi MM:SS. Contoh: 300 -> "05:00".
+    /// </summary>
+    public static string FormatTime(float totalSeconds)
+    {
+        totalSeconds = Mathf.Max(0f, totalSeconds);
+
+        int minutes = Mathf.FloorToInt(totalSeconds / 60f);
+        int seconds = Mathf.FloorToInt(totalSeconds % 60f);
+
+        return $"{minutes:00}:{seconds:00}";
     }
 }

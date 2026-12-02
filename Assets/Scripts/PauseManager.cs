@@ -9,6 +9,12 @@ public class PauseManager : MonoBehaviour
     [Header("Pause UI")]
     public GameObject pausePanel;
 
+    [Tooltip("Isi menu pause (judul + tombol). Disembunyikan saat Settings dibuka.")]
+    public GameObject pauseMenuContent;
+
+    [Tooltip("Panel Settings di dalam PausePanel.")]
+    public GameObject settingsPanel;
+
     private bool isPaused = false;
 
     private void Awake()
@@ -57,6 +63,20 @@ public class PauseManager : MonoBehaviour
                 return;
             }
 
+            // ESC saat panel pemilahan terbuka = tutup panel.
+            if (!isPaused && TrashBinInteractable.IsSortingOpen)
+            {
+                TrashBinInteractable.CloseOpenPanel();
+                return;
+            }
+
+            // ESC saat Settings terbuka = kembali ke menu pause.
+            if (isPaused && settingsPanel != null && settingsPanel.activeSelf)
+            {
+                BackToPauseMenu();
+                return;
+            }
+
             if (isPaused)
             {
                 ResumeGame();
@@ -91,11 +111,13 @@ public class PauseManager : MonoBehaviour
             TimerManager.Instance.StopTimer();
         }
 
-        // Tampilkan pause panel.
+        // Tampilkan pause panel (selalu mulai dari menu utama pause).
         if (pausePanel != null)
         {
             pausePanel.SetActive(true);
         }
+
+        ShowPauseMenuContent();
 
         // Bebaskan kursor supaya tombol Resume/Main Menu bisa diklik.
         Cursor.lockState = CursorLockMode.None;
@@ -127,6 +149,45 @@ public class PauseManager : MonoBehaviour
         // Kunci kembali kursor untuk gameplay.
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+    }
+
+    public void OpenSettings()
+    {
+        if (settingsPanel != null)
+            settingsPanel.SetActive(true);
+
+        if (pauseMenuContent != null)
+            pauseMenuContent.SetActive(false);
+    }
+
+    public void BackToPauseMenu()
+    {
+        ShowPauseMenuContent();
+    }
+
+    private void ShowPauseMenuContent()
+    {
+        if (settingsPanel != null)
+            settingsPanel.SetActive(false);
+
+        if (pauseMenuContent != null)
+            pauseMenuContent.SetActive(true);
+    }
+
+    public void RestartGame()
+    {
+        isPaused = false;
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RestartGame();
+            return;
+        }
+
+        Time.timeScale = 1f;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void MainMenu()
