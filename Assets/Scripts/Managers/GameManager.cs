@@ -94,7 +94,10 @@ public class GameManager : MonoBehaviour
 
         if (EducationManager.Instance != null)
         {
-            EducationManager.Instance.ShowEducationSummary(currentState == GameState.Won, correctCount, wrongCount);
+                EducationManager.Instance.ShowEducationSummary(
+                    currentState == GameState.Won,
+                    correctCount,
+                    totalTrashInScene);
         }
     }
 
