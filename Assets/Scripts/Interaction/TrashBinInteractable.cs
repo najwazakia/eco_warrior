@@ -65,6 +65,11 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
 
         bool isCorrect = (currentTrash.category == chosenCategory);
 
+        if (isCorrect && EducationManager.Instance != null)
+        {
+            EducationManager.Instance.ShowNextFactOnHud();
+        }
+
         if (GameManager.Instance != null)
         {
             GameManager.Instance.RegisterSortedTrash(isCorrect);
