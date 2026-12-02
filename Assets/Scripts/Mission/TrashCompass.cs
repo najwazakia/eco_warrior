@@ -22,7 +22,7 @@ public class TrashCompass : MonoBehaviour
             return;
         }
 
-        TrashInteractable nearestTrash = FindNearestTrash();
+        TrashBagInteractable nearestTrash = FindNearestTrash();
 
         if (nearestTrash == null)
         {
@@ -34,14 +34,14 @@ public class TrashCompass : MonoBehaviour
         PointArrowToTarget(nearestTrash.transform.position);
     }
 
-    TrashInteractable FindNearestTrash()
+    TrashBagInteractable FindNearestTrash()
     {
-        TrashInteractable[] allTrash = FindObjectsByType<TrashInteractable>(FindObjectsSortMode.None);
+        TrashBagInteractable[] allTrash = FindObjectsByType<TrashBagInteractable>(FindObjectsSortMode.None);
 
-        TrashInteractable nearest = null;
+        TrashBagInteractable nearest = null;
         float closestDistance = Mathf.Infinity;
 
-        foreach (TrashInteractable trash in allTrash)
+        foreach (TrashBagInteractable trash in allTrash)
         {
             float distance = Vector3.Distance(playerTransform.position, trash.transform.position);
             if (distance < closestDistance)

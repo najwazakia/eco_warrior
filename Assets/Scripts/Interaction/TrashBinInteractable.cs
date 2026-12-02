@@ -60,7 +60,7 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
         var items = InteractionController.Instance.bagItems;
         if (items.Count == 0 || selectedSlotIndex >= items.Count) return;
 
-        TrashCategory chosenCategory = (TrashCategory)categoryIndex;
+        TrashType chosenCategory = (TrashType)categoryIndex;
         TrashItemData currentTrash = items[selectedSlotIndex];
 
         bool isCorrect = (currentTrash.category == chosenCategory);

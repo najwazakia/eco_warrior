@@ -4,7 +4,7 @@ public enum TrashType
 {
     Organik,
     Anorganik,
-    Berbahaya
+    B3
 }
 
 public class MissionManager : MonoBehaviour
@@ -60,7 +60,7 @@ public class MissionManager : MonoBehaviour
             case TrashType.Anorganik:
                 collectedAnorganik++;
                 break;
-            case TrashType.Berbahaya:
+            case TrashType.B3:
                 collectedBerbahaya++;
                 break;
         }

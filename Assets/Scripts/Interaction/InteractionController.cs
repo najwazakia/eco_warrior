@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -7,15 +8,19 @@ using UnityEngine.InputSystem;
 [System.Serializable]
 public class TrashItemData
 {
+    [Header("Data Sampah")]
     public string trashName;
-    public TrashCategory category;
+    public TrashType category;
     public Sprite icon;
 
-    public TrashItemData(string name, TrashCategory cat, Sprite spr)
+    public TrashItemData(
+        string name,
+        TrashType type,
+        Sprite sprite)
     {
         trashName = name;
-        category = cat;
-        icon = spr;
+        category = type;
+        icon = sprite;
     }
 }
 
@@ -23,32 +28,63 @@ public class InteractionController : MonoBehaviour
 {
     public static InteractionController Instance;
 
+    // =========================================
+    // INTERACTION SETTINGS
+    // =========================================
+
     [Header("Interaction Settings")]
     public float interactionRange = 2.5f;
+
     public LayerMask interactableLayer = ~0;
+
+    // =========================================
+    // NEW INPUT SYSTEM
+    // =========================================
 
     [Header("New Input System")]
     public Key interactionKey = Key.E;
+
     public float holdDuration = 0.8f;
 
-    [Header("Sistem Tas / Hotbar (Maksimal 5 Item)")]
-    public int maxBagCapacity = 5;
-    public List<TrashItemData> bagItems = new List<TrashItemData>();
+    private float currentHoldTimer = 0f;
 
-    [Header("UI Hotbar Bawah (5 Kotak)")]
+    // =========================================
+    // INVENTORY / HOTBAR
+    // =========================================
+
+    [Header("Sistem Tas / Hotbar")]
+    public int maxBagCapacity = 5;
+
+    public List<TrashItemData> bagItems =
+        new List<TrashItemData>();
+
+    // =========================================
+    // HOTBAR UI
+    // =========================================
+
+    [Header("UI Hotbar Bawah (5 Slot)")]
     public TMP_Text[] hotbarSlotTexts;
+
     public Image[] hotbarSlotIcons;
 
-    [Header("UI Prompt - Tahan untuk Mengambil Sampah")]
-    public GameObject holdTrashPrompt;
-    public TMP_Text holdTrashPromptText;
+    // =========================================
+    // INTERACTION PROMPT UI
+    // =========================================
 
-    [Header("UI Prompt - Instant untuk Membuka Tempat Sampah")]
-    public GameObject instantBinPrompt;
-    public TMP_Text instantBinPromptText;
+    [Header("UI Interaction Prompt")]
+    public GameObject interactionPrompt;
+
+    public TMP_Text interactionPromptText;
+
+    // =========================================
+    // PRIVATE VARIABLES
+    // =========================================
 
     private IInteractable currentInteractable;
-    private float currentHoldTimer = 0f;
+
+    // =========================================
+    // AWAKE
+    // =========================================
 
     private void Awake()
     {
@@ -62,15 +98,24 @@ public class InteractionController : MonoBehaviour
         }
     }
 
+    // =========================================
+    // START
+    // =========================================
+
     private void Start()
     {
-        HideAllPrompts();
+        HideInteractionPrompt();
+
         UpdateHotbarUI();
     }
 
+    // =========================================
+    // UPDATE
+    // =========================================
+
     private void Update()
     {
-        // Gameplay tidak aktif.
+        // Hentikan interaksi ketika gameplay tidak aktif.
         if (GameManager.Instance != null &&
             !GameManager.Instance.IsGameplayActive)
         {
@@ -78,15 +123,16 @@ public class InteractionController : MonoBehaviour
             return;
         }
 
-        // Pastikan state permainan Playing.
+        // Hentikan interaksi ketika game tidak dalam kondisi Playing.
         if (GameManager.Instance != null &&
-            GameManager.Instance.currentState != GameManager.GameState.Playing)
+            GameManager.Instance.currentState !=
+            GameManager.GameState.Playing)
         {
             ResetInteraction();
             return;
         }
 
-        // Jangan interaksi ketika cursor bebas.
+        // Jangan berinteraksi ketika cursor bebas.
         if (Cursor.visible &&
             Cursor.lockState == CursorLockMode.None)
         {
@@ -95,24 +141,27 @@ public class InteractionController : MonoBehaviour
         }
 
         DetectNearbyInteractable();
+
         HandleInteraction();
     }
 
-    // =====================================================
-    // DETEKSI OBJEK TERDEKAT
-    // =====================================================
+    // =========================================
+    // DETECT NEARBY INTERACTABLE
+    // =========================================
 
     private void DetectNearbyInteractable()
     {
-        IInteractable previousInteractable = currentInteractable;
+        IInteractable previousInteractable =
+            currentInteractable;
 
         currentInteractable = null;
 
-        Collider[] nearbyObjects = Physics.OverlapSphere(
-            transform.position,
-            interactionRange,
-            interactableLayer
-        );
+        Collider[] nearbyObjects =
+            Physics.OverlapSphere(
+                transform.position,
+                interactionRange,
+                interactableLayer
+            );
 
         float closestDistance = Mathf.Infinity;
 
@@ -124,33 +173,35 @@ public class InteractionController : MonoBehaviour
             if (interactable == null)
                 continue;
 
-            // Jangan mengambil sampah jika tas penuh.
-            if (interactable is TrashInteractable &&
+            // Jangan ambil sampah jika tas penuh.
+            if (interactable is TrashBagInteractable &&
                 bagItems.Count >= maxBagCapacity)
             {
                 continue;
             }
 
-            // Jangan membuka tempat sampah jika tas kosong.
+            // Jangan buka tempat sampah jika inventory kosong.
             if (interactable is TrashBinInteractable &&
                 bagItems.Count == 0)
             {
                 continue;
             }
 
-            float distance = Vector3.Distance(
-                transform.position,
-                col.ClosestPoint(transform.position)
-            );
+            float distance =
+                Vector3.Distance(
+                    transform.position,
+                    col.ClosestPoint(transform.position)
+                );
 
             if (distance < closestDistance)
             {
                 closestDistance = distance;
+
                 currentInteractable = interactable;
             }
         }
 
-        // Reset hold timer jika target berubah.
+        // Reset progress jika target berubah.
         if (previousInteractable != currentInteractable)
         {
             currentHoldTimer = 0f;
@@ -159,33 +210,35 @@ public class InteractionController : MonoBehaviour
         UpdateInteractionPrompt();
     }
 
-    // =====================================================
-    // INPUT INTERACTION
-    // =====================================================
+    // =========================================
+    // HANDLE INTERACTION
+    // =========================================
 
     private void HandleInteraction()
     {
         if (currentInteractable == null)
         {
             currentHoldTimer = 0f;
-            HideAllPrompts();
+
+            HideInteractionPrompt();
+
             return;
         }
 
         if (Keyboard.current == null)
             return;
 
-        // Ambil kontrol tombol berdasarkan pengaturan Inspector.
-        var keyControl = Keyboard.current[interactionKey];
+        var keyControl =
+            Keyboard.current[interactionKey];
 
         if (keyControl == null)
             return;
 
-        // -------------------------------------------------
-        // INTERAKSI SAMPAH: HOLD 0.8 DETIK
-        // -------------------------------------------------
+        // =====================================
+        // TRASH BAG - HOLD E
+        // =====================================
 
-        if (currentInteractable is TrashInteractable)
+        if (currentInteractable is TrashBagInteractable)
         {
             if (keyControl.isPressed)
             {
@@ -195,160 +248,205 @@ public class InteractionController : MonoBehaviour
 
                 if (currentHoldTimer >= holdDuration)
                 {
-                    currentInteractable.Interact();
+                    IInteractable target =
+                        currentInteractable;
 
-                    currentInteractable = null;
                     currentHoldTimer = 0f;
 
-                    HideAllPrompts();
+                    currentInteractable = null;
+
+                    HideInteractionPrompt();
+
+                    target.Interact();
                 }
             }
             else
             {
-                // Timer kembali nol ketika E dilepas.
                 currentHoldTimer = 0f;
+
                 UpdateInteractionPrompt();
             }
         }
 
-        // -------------------------------------------------
-        // INTERAKSI TEMPAT SAMPAH: INSTANT
-        // -------------------------------------------------
+        // =====================================
+        // TRASH BIN - PRESS E
+        // =====================================
 
         else if (currentInteractable is TrashBinInteractable)
         {
             currentHoldTimer = 0f;
 
-            // Cukup tekan E sekali.
             if (keyControl.wasPressedThisFrame)
             {
-                currentInteractable.Interact();
+                IInteractable target =
+                    currentInteractable;
 
                 currentInteractable = null;
-                currentHoldTimer = 0f;
 
-                HideAllPrompts();
+                HideInteractionPrompt();
+
+                target.Interact();
             }
         }
     }
 
-    // =====================================================
-    // UPDATE PROMPT
-    // =====================================================
+    // =========================================
+    // UPDATE INTERACTION PROMPT
+    // =========================================
 
     private void UpdateInteractionPrompt()
     {
-        HideAllPrompts();
-
         if (currentInteractable == null)
-            return;
-
-        // Prompt mengambil sampah.
-        if (currentInteractable is TrashInteractable)
         {
-            if (holdTrashPrompt == null)
-                return;
+            HideInteractionPrompt();
 
-            holdTrashPrompt.SetActive(true);
+            return;
+        }
 
-            if (holdTrashPromptText != null)
+        // Prompt untuk mengambil sampah.
+        if (currentInteractable is TrashBagInteractable)
+        {
+            int percent = Mathf.Clamp(
+                Mathf.RoundToInt(
+                    (currentHoldTimer /
+                    Mathf.Max(holdDuration, 0.01f)) * 100f
+                ),
+                0,
+                100
+            );
+
+            if (currentHoldTimer > 0f)
             {
-                if (currentHoldTimer > 0f)
-                {
-                    int percent = Mathf.Clamp(
-                        Mathf.RoundToInt(
-                            (currentHoldTimer /
-                            Mathf.Max(holdDuration, 0.01f)) * 100f
-                        ),
-                        0,
-                        100
-                    );
-
-                    holdTrashPromptText.text =
-                        $"Tahan [E] untuk mengambil sampah... {percent}%";
-                }
-                else
-                {
-                    holdTrashPromptText.text =
-                        "Tahan [E] untuk mengambil sampah";
-                }
+                ShowInteractionPrompt(
+                    $"Tahan [E] untuk mengambil sampah... {percent}%"
+                );
+            }
+            else
+            {
+                ShowInteractionPrompt(
+                    "Tahan [E] untuk mengambil sampah"
+                );
             }
         }
 
-        // Prompt membuka tempat sampah.
+        // Prompt untuk membuka tempat sampah.
         else if (currentInteractable is TrashBinInteractable)
         {
-            if (instantBinPrompt == null)
-                return;
-
-            instantBinPrompt.SetActive(true);
-
-            if (instantBinPromptText != null)
-            {
-                instantBinPromptText.text =
-                    "Tekan [E] untuk membuka tempat sampah";
-            }
+            ShowInteractionPrompt(
+                "Tekan [E] untuk membuka tempat sampah"
+            );
         }
     }
 
-    // =====================================================
-    // HIDE DAN RESET PROMPT
-    // =====================================================
+    // =========================================
+    // SHOW INTERACTION PROMPT
+    // =========================================
 
-    private void HideAllPrompts()
+    private void ShowInteractionPrompt(string message)
     {
-        if (holdTrashPrompt != null)
-            holdTrashPrompt.SetActive(false);
+        if (interactionPrompt == null)
+            return;
 
-        if (instantBinPrompt != null)
-            instantBinPrompt.SetActive(false);
+        interactionPrompt.SetActive(true);
+
+        if (interactionPromptText != null)
+        {
+            interactionPromptText.text = message;
+        }
     }
+
+    // =========================================
+    // HIDE INTERACTION PROMPT
+    // =========================================
+
+    private void HideInteractionPrompt()
+    {
+        if (interactionPrompt != null)
+        {
+            interactionPrompt.SetActive(false);
+        }
+    }
+
+    // =========================================
+    // RESET INTERACTION
+    // =========================================
 
     private void ResetInteraction()
     {
         currentInteractable = null;
+
         currentHoldTimer = 0f;
 
-        HideAllPrompts();
+        HideInteractionPrompt();
     }
 
-    // =====================================================
-    // SISTEM TAS
-    // =====================================================
+    // =========================================
+    // ADD TRASH TO BAG
+    // =========================================
 
-    public void AddTrashToBag(TrashInteractable trash)
+    public void AddTrashToBag(TrashItem trash)
     {
         if (trash == null)
             return;
 
         if (bagItems.Count >= maxBagCapacity)
-            return;
+        {
+            Debug.Log("Tas sudah penuh!");
 
+            return;
+        }
+
+        // Simpan data sampah secara mandiri.
         bagItems.Add(
             new TrashItemData(
                 trash.trashName,
-                trash.category,
-                trash.trashIcon
+                trash.trashType,
+                trash.trashSprite
             )
         );
 
+        Debug.Log(
+            "Berhasil mengambil: " +
+            trash.trashName +
+            " | Kategori: " +
+            trash.trashType
+        );
+
+        // Hapus GameObject sampah dari Scene.
         Destroy(trash.gameObject);
 
         UpdateHotbarUI();
     }
 
+    // =========================================
+    // REMOVE TRASH FROM BAG
+    // =========================================
+
     public void RemoveTrashAt(int index)
     {
-        if (index >= 0 && index < bagItems.Count)
-        {
-            bagItems.RemoveAt(index);
-            UpdateHotbarUI();
-        }
+        if (index < 0 || index >= bagItems.Count)
+            return;
+
+        bagItems.RemoveAt(index);
+
+        UpdateHotbarUI();
     }
 
-    // =====================================================
+    // =========================================
+    // GET TRASH DATA
+    // =========================================
+
+    public TrashItemData GetTrashAt(int index)
+    {
+        if (index < 0 || index >= bagItems.Count)
+            return null;
+
+        return bagItems[index];
+    }
+
+    // =========================================
     // UPDATE HOTBAR UI
-    // =====================================================
+    // =========================================
 
     public void UpdateHotbarUI()
     {
@@ -356,7 +454,7 @@ public class InteractionController : MonoBehaviour
         {
             bool hasItem = i < bagItems.Count;
 
-            // Update nama item.
+            // Update nama sampah.
             if (hotbarSlotTexts != null &&
                 i < hotbarSlotTexts.Length &&
                 hotbarSlotTexts[i] != null)
@@ -365,7 +463,7 @@ public class InteractionController : MonoBehaviour
                     hasItem ? bagItems[i].trashName : "";
             }
 
-            // Update icon.
+            // Update icon sampah.
             if (hotbarSlotIcons != null &&
                 i < hotbarSlotIcons.Length &&
                 hotbarSlotIcons[i] != null)
@@ -379,15 +477,17 @@ public class InteractionController : MonoBehaviour
                 }
                 else
                 {
+                    hotbarSlotIcons[i].sprite = null;
+
                     hotbarSlotIcons[i].enabled = false;
                 }
             }
         }
     }
 
-    // =====================================================
+    // =========================================
     // GIZMOS
-    // =====================================================
+    // =========================================
 
     private void OnDrawGizmosSelected()
     {
