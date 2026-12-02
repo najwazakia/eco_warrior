@@ -9,7 +9,7 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
     public TMP_Text selectedTrashInfoText;
     public Button[] hotbarSlotButtons;
 
-    private int selectedSlotIndex = 0;
+    private static int selectedSlotIndex = 0;
 
     private void Start()
     {
@@ -88,11 +88,16 @@ public class TrashBinInteractable : MonoBehaviour, IInteractable
     }
 
     public void CloseChoicePanel()
-    {
-        if (sortingChoicePanel != null)
-            sortingChoicePanel.SetActive(false);
+{
+    if (sortingChoicePanel != null)
+        sortingChoicePanel.SetActive(false);
 
+    if (GameManager.Instance == null ||
+        GameManager.Instance.currentState ==
+        GameManager.GameState.Playing)
+    {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+}
 }

@@ -13,6 +13,8 @@ public class TutorialManager : MonoBehaviour
 
     private void Start()
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         tutorialPanel.SetActive(true);
 
         pageIntroduction.SetActive(true);
@@ -37,5 +39,10 @@ public class TutorialManager : MonoBehaviour
     {
         tutorialPanel.SetActive(false);
         gameplayHUD.SetActive(true);
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.StartMission();
+        }
     }
 }

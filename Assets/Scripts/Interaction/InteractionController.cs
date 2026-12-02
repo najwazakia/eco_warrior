@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.InputSystem;
 
 [System.Serializable]
 public class TrashItemData
@@ -24,7 +25,11 @@ public class InteractionController : MonoBehaviour
 
     [Header("Interaction Settings")]
     public float interactionRange = 2.5f;
-    public KeyCode interactionKey = KeyCode.E;
+    public LayerMask interactableLayer = ~0;
+
+    // New Input System
+    public Key interactionKey = Key.E;
+
     public float holdDuration = 0.8f;
 
     [Header("Sistem Tas / Hotbar (Maksimal 5 Item)")]
@@ -43,8 +48,10 @@ public class InteractionController : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
     }
 
     void Start()
@@ -57,12 +64,32 @@ public class InteractionController : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.Instance != null && GameManager.Instance.currentState != GameManager.GameState.Playing)
-            return;
-
-        if (Cursor.visible && Cursor.lockState == CursorLockMode.None)
+        if (GameManager.Instance != null &&
+    !GameManager.Instance.IsGameplayActive)
         {
-            if (interactionPrompt != null) interactionPrompt.gameObject.SetActive(false);
+            return;
+        }
+        // Gameplay hanya berjalan ketika state Playing
+        if (GameManager.Instance != null &&
+            GameManager.Instance.currentState != GameManager.GameState.Playing)
+        {
+            currentHoldTimer = 0f;
+
+            if (interactionPrompt != null)
+                interactionPrompt.gameObject.SetActive(false);
+
+            return;
+        }
+
+        // Jangan melakukan interaksi ketika cursor sedang bebas
+        if (Cursor.visible &&
+            Cursor.lockState == CursorLockMode.None)
+        {
+            currentHoldTimer = 0f;
+
+            if (interactionPrompt != null)
+                interactionPrompt.gameObject.SetActive(false);
+
             return;
         }
 
@@ -74,21 +101,41 @@ public class InteractionController : MonoBehaviour
     {
         currentInteractable = null;
 
-        Collider[] nearbyObjects = Physics.OverlapSphere(transform.position, interactionRange);
+        Collider[] nearbyObjects = Physics.OverlapSphere(
+            transform.position,
+            interactionRange,
+            interactableLayer
+        );
+
         float closestDistance = Mathf.Infinity;
 
         foreach (Collider col in nearbyObjects)
         {
-            IInteractable interactable = col.GetComponentInParent<IInteractable>();
-            if (interactable == null) continue;
+            IInteractable interactable =
+                col.GetComponentInParent<IInteractable>();
 
-            if (interactable is TrashInteractable && bagItems.Count >= maxBagCapacity)
+            if (interactable == null)
                 continue;
 
-            if (interactable is TrashBinInteractable && bagItems.Count == 0)
+            // Jangan ambil sampah jika tas sudah penuh
+            if (interactable is TrashInteractable &&
+                bagItems.Count >= maxBagCapacity)
+            {
                 continue;
+            }
 
-            float distance = Vector3.Distance(transform.position, col.ClosestPoint(transform.position));
+            // Jangan pilih tempat sampah jika tas kosong
+            if (interactable is TrashBinInteractable &&
+                bagItems.Count == 0)
+            {
+                continue;
+            }
+
+            float distance = Vector3.Distance(
+                transform.position,
+                col.ClosestPoint(transform.position)
+            );
+
             if (distance < closestDistance)
             {
                 closestDistance = distance;
@@ -106,22 +153,43 @@ public class InteractionController : MonoBehaviour
             return;
         }
 
-        if (Input.GetKey(interactionKey))
+        // =====================================================
+        // NEW INPUT SYSTEM
+        // Tombol E
+        // =====================================================
+
+        bool isInteractionKeyPressed =
+            Keyboard.current != null &&
+            Keyboard.current.eKey.isPressed;
+
+        if (isInteractionKeyPressed)
         {
             currentHoldTimer += Time.deltaTime;
-            int percent = Mathf.Clamp(Mathf.RoundToInt((currentHoldTimer / holdDuration) * 100f), 0, 100);
+
+            int percent = Mathf.Clamp(
+                Mathf.RoundToInt(
+                    (currentHoldTimer / holdDuration) * 100f
+                ),
+                0,
+                100
+            );
+
             UpdatePrompt(percent);
 
+            // Interaksi setelah menahan E selama 0.8 detik
             if (currentHoldTimer >= holdDuration)
             {
                 currentInteractable.Interact();
+
                 currentInteractable = null;
                 currentHoldTimer = 0f;
+
                 UpdatePrompt(0);
             }
         }
         else
         {
+            // E dilepas sebelum 0.8 detik
             currentHoldTimer = 0f;
             UpdatePrompt(0);
         }
@@ -129,20 +197,33 @@ public class InteractionController : MonoBehaviour
 
     void UpdatePrompt(int holdPercent)
     {
-        if (interactionPrompt == null) return;
+        if (interactionPrompt == null)
+            return;
 
         if (currentInteractable != null)
         {
             if (holdPercent > 0)
-                interactionPrompt.text = $"Menahan [{interactionKey}] {currentInteractable.GetInteractionPrompt()}... {holdPercent}%";
+            {
+                interactionPrompt.text =
+                    $"Menahan [E] " +
+                    $"{currentInteractable.GetInteractionPrompt()}... " +
+                    $"{holdPercent}%";
+            }
             else
-                interactionPrompt.text = $"Tahan [{interactionKey}] - {currentInteractable.GetInteractionPrompt()}";
+            {
+                interactionPrompt.text =
+                    $"Tahan [E] - " +
+                    $"{currentInteractable.GetInteractionPrompt()}";
+            }
 
             interactionPrompt.gameObject.SetActive(true);
         }
         else if (bagItems.Count >= maxBagCapacity)
         {
-            interactionPrompt.text = $"Tas Penuh ({bagItems.Count}/{maxBagCapacity})! Segera buang ke Tempat Sampah";
+            interactionPrompt.text =
+                $"Tas Penuh ({bagItems.Count}/{maxBagCapacity})! " +
+                $"Segera buang ke Tempat Sampah";
+
             interactionPrompt.gameObject.SetActive(true);
         }
         else
@@ -153,9 +234,17 @@ public class InteractionController : MonoBehaviour
 
     public void AddTrashToBag(TrashInteractable trash)
     {
-        if (bagItems.Count >= maxBagCapacity) return;
+        if (bagItems.Count >= maxBagCapacity)
+            return;
 
-        bagItems.Add(new TrashItemData(trash.trashName, trash.category, trash.trashIcon));
+        bagItems.Add(
+            new TrashItemData(
+                trash.trashName,
+                trash.category,
+                trash.trashIcon
+            )
+        );
+
         Destroy(trash.gameObject);
 
         UpdateHotbarUI();
@@ -163,7 +252,8 @@ public class InteractionController : MonoBehaviour
 
     public void RemoveTrashAt(int index)
     {
-        if (index >= 0 && index < bagItems.Count)
+        if (index >= 0 &&
+            index < bagItems.Count)
         {
             bagItems.RemoveAt(index);
             UpdateHotbarUI();
@@ -176,16 +266,26 @@ public class InteractionController : MonoBehaviour
         {
             bool hasItem = i < bagItems.Count;
 
-            if (hotbarSlotTexts != null && i < hotbarSlotTexts.Length && hotbarSlotTexts[i] != null)
+            // Update nama item
+            if (hotbarSlotTexts != null &&
+                i < hotbarSlotTexts.Length &&
+                hotbarSlotTexts[i] != null)
             {
-                hotbarSlotTexts[i].text = hasItem ? bagItems[i].trashName : "";
+                hotbarSlotTexts[i].text =
+                    hasItem ? bagItems[i].trashName : "";
             }
 
-            if (hotbarSlotIcons != null && i < hotbarSlotIcons.Length && hotbarSlotIcons[i] != null)
+            // Update icon
+            if (hotbarSlotIcons != null &&
+                i < hotbarSlotIcons.Length &&
+                hotbarSlotIcons[i] != null)
             {
-                if (hasItem && bagItems[i].icon != null)
+                if (hasItem &&
+                    bagItems[i].icon != null)
                 {
-                    hotbarSlotIcons[i].sprite = bagItems[i].icon;
+                    hotbarSlotIcons[i].sprite =
+                        bagItems[i].icon;
+
                     hotbarSlotIcons[i].enabled = true;
                 }
                 else
@@ -199,6 +299,10 @@ public class InteractionController : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, interactionRange);
+
+        Gizmos.DrawWireSphere(
+            transform.position,
+            interactionRange
+        );
     }
 }
