@@ -23,13 +23,15 @@ public class CameraFollow : MonoBehaviour
     {
         if (target != null)
             horizontalRotation = target.eulerAngles.y;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void LateUpdate()
     {
+        if (GameManager.Instance != null &&
+         !GameManager.Instance.IsGameplayActive)
+    {
+        return;
+    }
         if (target == null || Mouse.current == null)
             return;
 

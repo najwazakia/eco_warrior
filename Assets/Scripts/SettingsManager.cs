@@ -13,14 +13,28 @@ public class SettingsManager : MonoBehaviour
         bool fullscreen =
             PlayerPrefs.GetInt("Fullscreen", 1) == 1;
 
-        volumeSlider.value = volume;
-        fullscreenToggle.isOn = fullscreen;
-
         SetVolume(volume);
         SetFullscreen(fullscreen);
 
-        volumeSlider.onValueChanged.AddListener(SetVolume);
-        fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
+        if (volumeSlider != null)
+        {
+            volumeSlider.value = volume;
+            volumeSlider.onValueChanged.AddListener(SetVolume);
+        }
+        else
+        {
+            Debug.LogWarning("SettingsManager: volumeSlider belum diisi di " + gameObject.scene.name);
+        }
+
+        if (fullscreenToggle != null)
+        {
+            fullscreenToggle.isOn = fullscreen;
+            fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
+        }
+        else
+        {
+            Debug.LogWarning("SettingsManager: fullscreenToggle belum diisi di " + gameObject.scene.name);
+        }
     }
 
     public void SetVolume(float value)

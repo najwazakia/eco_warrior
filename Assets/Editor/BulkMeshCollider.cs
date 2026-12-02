@@ -22,7 +22,8 @@ public static class BulkMeshCollider
             "Meadow",
             "Ground",
             "Rock",
-            "Tree"
+            "Tree",
+            "Mountain"
         };
 
         MeshFilter[] meshes =
